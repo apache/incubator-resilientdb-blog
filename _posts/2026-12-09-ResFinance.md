@@ -325,21 +325,21 @@ The automation depends on runner availability, Docker services, provider access,
 
 ## ResFinance in Action: An End-to-End Product Demonstration
 
-The best way to understand the product is to follow the three dashboards in order. This demonstration uses **November 2026** as the sample reporting month to showcase ResFinance's core functionalities across its three interconnected dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence. Using representative financial records and a captured cryptocurrency market snapshot, the walkthrough illustrates how users can manage personal finances, track shared obligations, calculate available savings, and explore personalized, AI-driven cryptocurrency investment scenarios. All financial records shown are for demonstration purposes. In operation, the dashboard generates forecasts from the latest available completed market observations, independently of the selected savings month.
+The best way to understand the product is to follow the three dashboards in order. This demonstration uses **December 2026** as the sample reporting and savings month across Personal Finance and Crypto Intelligence. The captured screens show representative financial records, approved group obligations that remain outstanding from earlier months, and a market forecast based on completed observations through December 8, 2026. All financial records shown are for demonstration purposes. The market forecast uses the latest available completed observations independently of the selected savings month.
 
 ### Personal Finance: Understand The Savings Behind the Number
 
-![Figure 10: Personal Finance Dashboard for November 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.](/assets/images/ResFinance/10-Personal-Finance.png)
+![Figure 10: Personal Finance Dashboard for December 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.](/assets/images/ResFinance/10-Personal-Finance.png)
 
-***Figure 10:** Personal Finance Dashboard for November 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.*
+***Figure 10:** Personal Finance Dashboard for December 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.*
 
-The top summary cards distinguish the all-time recorded current balance from the selected month's income, expenses, and available savings. In our demonstration, the user has a current balance of **$10,350**, with **$6,000 in monthly income**, **$580 in recorded expenses**, and **$4,920 in available savings** after accounting for recurring commitments and obligations. Expand **Add A Finance Record (Update Your Ledger)** to record income or expenses, establish category-specific monthly budgets, or define recurring income and expense items. A recorded transaction can reference its corresponding recurring entry, preventing the same financial commitment from being counted twice in the savings calculation. Every saved change appends an encrypted, auditable event to ResilientDB, preserving the underlying financial history.
+The top summary cards distinguish the all-time recorded current balance from the selected month's income, expenses, and available savings. In our December demonstration, the user has a current balance of **$16,950**, with **$7,000 in monthly income**, **$400 in recorded expenses**, and **$6,125 in available savings** after accounting for recurring commitments and outstanding obligations. Expand **Add A Finance Record (Update Your Ledger)** to record income or expenses, establish category-specific monthly budgets, or define recurring income and expense items. A recorded transaction can reference its corresponding recurring entry, preventing the same financial commitment from being counted twice in the savings calculation. Every saved change appends an encrypted, auditable event to ResilientDB, preserving the underlying financial history.
 
-![Figure 11: Financial activity and Trends for November 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.](/assets/images/ResFinance/11-Personal-Finance.png)
+![Figure 11: Financial activity and Trends for December 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.](/assets/images/ResFinance/11-Personal-Finance.png)
 
-***Figure 11:** Financial activity and Trends for November 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.*
+***Figure 11:** Financial activity and Trends for December 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.*
 
-The **Cash Flow** panel provides a visual breakdown of monthly income, expenses, and projected savings while explicitly identifying the components used in the savings calculation. **Recent Transactions** presents the recorded financial ledger, while **Budgets & Commitments** compares actual spending against category-specific monthly limits and lists recurring financial commitments and obligations. For instance, the demonstration shows **$235 spent against a $300 Food & Groceries budget**, leaving $65 available within that category, while Utilities has reached $225 of its $250 monthly limit. A recurring apartment rent commitment of $500 is also accounted for in the projected savings calculation.
+The **Cash Flow** panel provides a visual breakdown of monthly income, expenses, and projected savings while explicitly identifying the components used in the savings calculation. **Recent Transactions** presents the recorded financial ledger, while **Budgets & Commitments** compares actual spending against category-specific monthly limits and lists recurring financial commitments and obligations. For instance, the December demonstration shows **$150 spent against a $300 Food & Groceries budget**, leaving $150 available within that category, while Utilities has used $150 of its $250 monthly limit. A recurring apartment rent commitment of $500 is also accounted for in the projected savings calculation.
 
 >Archive-style correction controls append void or deactivation events instead of erasing historical records. Budget limits serve as planning guardrails and are not automatically treated as spent money.
 
@@ -351,13 +351,18 @@ The savings calculation is explicit and incorporates both recorded financial act
 • Available savings = max(0, Projected savings)
 ```
 
-For November 2026, the demonstration yields:
+For December 2026, the demonstration yields:
 
 ```text
-• Actual savings    = $6,000 − $580 = $5,420
-• Projected savings = $5,420 − $500 = $4,920
-• Available savings = max(0, $4,920) = $4,920
+• Actual savings    = $7,000 − $400 = $6,600
+• Projected savings = $6,600 − $500 + $425 − $400 = $6,125
+• Available savings = max(0, $6,125) = $6,125
 ```
+
+Confirmed receivables and payables remain in each later month's projection while they are outstanding, even when their due dates were in an earlier month.
+The December calculation therefore includes **$425 in outstanding receivables** and **$400 in outstanding payables** carried from approved group obligations; the network view shows $225 and $200 after counterparty offsets.
+Partial settlement reduces only the remaining balance; confirmed full settlement removes that obligation from subsequent monthly projections.
+An obligation due in a future month is excluded until its due month, and pending obligations are excluded until approved.
 
 The **Your Financial Trends** section provides three complementary visualizations:
 
@@ -367,21 +372,21 @@ The **Your Financial Trends** section provides three complementary visualization
 
 Together, these visualizations transform individual ledger entries into an interpretable picture of the user's financial activity, spending behavior, and savings capacity.
 
-![Figure 12: Smart Savings Insights for November 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.](/assets/images/ResFinance/12-Personal-Finance.png)
+![Figure 12: Smart Savings Insights for December 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.](/assets/images/ResFinance/12-Personal-Finance.png)
 
-***Figure 12:** Smart Savings Insights for November 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.*
+***Figure 12:** Smart Savings Insights for December 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.*
 
-The **Smart Savings Insights** section introduces a read-only, AI-assisted interface through which users can ask natural-language questions about their recorded savings, budgets, recurring commitments, shared obligations, and cryptocurrency analysis. In our demonstration, the user asks, *"How can I improve my savings?"* The assistant retrieves authorized financial evidence and presents three verified findings based on 10 source records:
+The **Smart Savings Insights** section introduces a read-only, AI-assisted interface through which users can ask natural-language questions about their recorded savings, budgets, recurring commitments, shared obligations, and cryptocurrency analysis. In our demonstration, the user asks, *"How can I improve my savings?"* The assistant retrieves authorized financial evidence and presents three verified findings based on 12 source records:
 
-- **Actual savings:** $5,420 after deducting recorded expenses from recorded income.
-- **Projected savings:** $4,920 after accounting for recurring items and due obligations.
-- **Available savings:** $4,920 available for subsequent portfolio scenario analysis.
+- **Actual savings:** $6,600 after deducting recorded expenses from recorded income.
+- **Projected savings:** $6,125 after accounting for recurring items and outstanding approved obligations.
+- **Available savings:** $6,125 available for subsequent portfolio scenario analysis.
 
 Behind the scenes, the backend assembles an authorized fact bundle from Personal Finance, Friends & Groups, and the user's saved risk profile. The optional pinned `Qwen/Qwen2.5-1.5B-Instruct` model selects relevant fact IDs rather than independently generating financial figures. The server validates these selections and renders the final statements exclusively from verified evidence.
 
 >When the model is unavailable or returns an invalid selection, the system falls back to deterministic templates, as illustrated by the **Verified template fallback** indicator in our demonstration.
 
-The **Data Freshness and Provenance** panel further exposes the projection version, savings calculation identifier, calculation methodology version, source event IDs, fact bundle identifier, and model revision. This provides transparency into how each explanation was derived and which underlying records support it. Importantly, Smart Savings Insights operates within a strictly read-only execution boundary. It cannot modify financial records, approve obligations, invoke ResWallet, execute ResContract operations, access ResilientDB directly, or perform trades. The calculated available savings of **$4,920** subsequently serves as the financial input to the **Crypto Intelligence** dashboard, connecting personal financial management with personalized cryptocurrency portfolio scenario analysis.
+The **Data Freshness and Provenance** panel further exposes the projection version, savings calculation identifier, calculation methodology version, source event IDs, fact bundle identifier, and model revision. This provides transparency into how each explanation was derived and which underlying records support it. Importantly, Smart Savings Insights operates within a strictly read-only execution boundary. It cannot modify financial records, approve obligations, invoke ResWallet, execute ResContract operations, access ResilientDB directly, or perform trades. The calculated available savings of **$6,125** subsequently serves as the financial input to the **Crypto Intelligence** dashboard, connecting personal financial management with personalized cryptocurrency portfolio scenario analysis.
 
 ### Friends & Groups: Turn A Bill Split Into An Agreed Obligation
 
@@ -389,15 +394,17 @@ The **Data Freshness and Provenance** panel further exposes the projection versi
 
 ***Figure 13:** Friends & Groups dashboard showcasing the group network, individual net balances, effective payables and receivables, funded internal credits, and active group obligations.*
 
-The **Friends & Groups** dashboard extends personal financial management to collaborative expense sharing, enabling users to create groups, split expenses, track outstanding obligations, and settle approved debts through ResContract. Start by creating a group using **New Group**, assigning yourself a display name, and adding friends through their wallet addresses. The group owner controls membership, while each participant is associated with their cryptographically authenticated wallet identity. The **Your Groups Network** panel aggregates approved obligations across all groups. In our demonstration, the user participates in **2 groups with 4 connections**, holds **$125 in funded internal credits**, and has **$150 in effective payables** and **$150 in effective receivables**.
+The **Friends & Groups** dashboard extends personal financial management to collaborative expense sharing, enabling users to create groups, split expenses, track outstanding obligations, and settle approved debts through ResContract. Start by creating a group using **New Group**, assigning yourself a display name, and adding friends through their wallet addresses. The group owner controls membership, while each participant is associated with their cryptographically authenticated wallet identity. The **Your Groups Network** panel aggregates approved obligations across all groups. In our December demonstration, the user participates in **2 groups with 7 connections**, holds **$125 in funded internal credits**, and has **$200 in effective payables** and **$225 in effective receivables**.
 
 The **Net Balances** panel provides a counterparty-level breakdown of these obligations:
 
-- **Anish:** −$150.00 (net payable)
+- **Haseeb:** −$150.00 (net payable)
 - **Dev:** +$125.00 (net receivable)
+- **Haseeb R:** +$75.00 (net receivable)
+- **Anish:** −$50.00 (net payable)
 - **Bismanpal:** +$25.00 (net receivable)
 
-Selecting an active group provides a more granular view of its financial activity. In our demonstration, the **Tahoe Trip** group consists of 5 members, with $125 in available internal credits, $250 in approved outstanding payables, and $250 in approved outstanding receivables. Unlike the group-specific totals, the network-level effective balances account for offsetting approved obligations with individual counterparties.
+Selecting an active group provides a more granular view of its financial activity. In our demonstration, the **Tahoe Trip** group consists of 8 members, with $125 in available internal credits, $400 in approved outstanding payables, and $425 in approved outstanding receivables. Unlike the group-specific totals, the network-level effective balances account for offsetting approved obligations with individual counterparties.
 
 ![Figure 14: Group management interface illustrating wallet-based member addition, internal credit funding, and shared expense creation through equal or exact-amount splits with ResWallet authorization.](/assets/images/ResFinance/14-Bill-Split.png)
 
@@ -426,7 +433,7 @@ The **Group Activity** section provides a consolidated view of the group's contr
 - **Expenses:** Review original shared expenses and their corresponding participant allocations.
 - **Notifications:** Track group updates, approval requests, and settlement-related activity.
 
-In our demonstration, the obligations ledger contains 10 obligations, 7 expenses, and 6 notifications. The displayed obligations illustrate three different lifecycle states:
+In our demonstration, the obligations ledger contains 14 obligations, 11 expenses, and 9 notifications. The displayed obligations illustrate three different lifecycle states:
 
 - **Settled:** Anish's original $25 obligation for Food has been fully settled, leaving $0 outstanding.
 - **Open:** The user owes Anish $250 for Hotel, with the approved obligation awaiting settlement.
@@ -434,7 +441,7 @@ In our demonstration, the obligations ledger contains 10 obligations, 7 expenses
 
 Once an obligation has been approved, the debtor can enter a partial or full settlement amount and select **Settle with credits**. The settlement is authorized through ResWallet and enforced by ResContract, which validates the available credit balance and outstanding obligation amount before updating the contract state. For example, the user currently holds $125 in internal credits against the $250 Hotel obligation. The user can either settle $125 partially or fund an additional $125 in credits to settle the obligation in full. Partial settlement preserves the original obligation amount, cumulative settled amount, and remaining outstanding balance, maintaining an auditable record of the obligation throughout its lifecycle. The backend waits for contract confirmation before updating the corresponding financial projections. Confirmed receivables and payables are subsequently incorporated into the projected savings calculation within the Personal Finance dashboard, while pending obligations are excluded until approved.
 
-Finally, the **Data Freshness and Provenance** panel exposes the group projection version, latest projection rebuild timestamp, and encrypted source-event identifiers. In our demonstration, projection version 21 is derived from 21 encrypted source events, providing traceability between the displayed group balances and their underlying recorded history. Together, ResWallet, ResContract, and ResilientDB transform conventional expense splitting into a cryptographically authorized, contract-enforced, and auditable shared financial management workflow.
+Finally, the **Data Freshness and Provenance** panel exposes the group projection version, latest projection rebuild timestamp, and encrypted source-event identifiers. In our demonstration, projection version 31 is derived from 31 encrypted source events, providing traceability between the displayed group balances and their underlying recorded history. Together, ResWallet, ResContract, and ResilientDB transform conventional expense splitting into a cryptographically authorized, contract-enforced, and auditable shared financial management workflow.
 
 ### Crypto Intelligence: Translate Savings Into Portfolio Scenarios
 
@@ -442,20 +449,20 @@ Finally, the **Data Freshness and Provenance** panel exposes the group projectio
 
 ***Figure 16:** Crypto Intelligence dashboard showcasing BTC, ETH, and SOL market observations, AI-powered seven-day price forecasts, predicted returns, and historical forecast-error ranges.*
 
-The **Crypto Market Overview** displays each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. In our captured demonstration, BTC, ETH, and SOL show predicted seven-day returns of **+0.49%, +0.84%, and +1.03%**, respectively. The model-selection research dataset ends on November 13, 2026. The saved forecasting model was subsequently used to run inference on newly ingested market observations; the captured demonstration uses a completed market cutoff of December 4, 2026, to forecast prices for December 5–11, 2026. Switch between BTC, ETH, and SOL to explore their seven-day price forecasts, including the `P10 lower, P50 median, and P90 upper` trajectories. The **Historical Error Range** visualizes uncertainty derived from held-out model errors. Regardless of the selected reporting or savings month, the application generates the market forecast from its latest available completed market observations, rather than the selected month's historical market data. This provides a forward-looking, hypothetical investment scenario that answers the question: **What could happen over the next seven days if we invested our available savings right now?**
+The **Crypto Market Overview** displays each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. In our captured December 9 demonstration, BTC, ETH, and SOL show predicted seven-day returns of **+0.51%, +0.90%, and +1.12%**, respectively. The model-selection research dataset ends on November 13, 2026. The saved forecasting model was subsequently used to run inference on newly ingested market observations; this screenshot shows a completed market cutoff of December 8, 2026, with forecasts for December 9–15, 2026. Switch between BTC, ETH, and SOL to explore their seven-day price forecasts, including the `P10 lower, P50 median, and P90 upper` trajectories. The **Historical Error Range** visualizes uncertainty derived from held-out model errors. Regardless of the selected reporting or savings month, the application generates the market forecast from its latest available completed market observations, rather than the selected month's historical market data. This provides a forward-looking, hypothetical investment scenario that answers the question: **What could happen over the next seven days if we invested our available savings at the captured cutoff?**
 
 ![Figure 17: Personalized portfolio allocation showcasing savings-based investment capital, risk profiling, model-adjusted asset allocations, predicted portfolio performance, historical model accuracy, and forecast provenance.](/assets/images/ResFinance/17-Crypto-Intelligence.png)
 
 ***Figure 17:** Personalized portfolio allocation showcasing savings-based investment capital, risk profiling, model-adjusted asset allocations, predicted portfolio performance, historical model accuracy, and forecast provenance.*
 
-The **Savings from Personal Finance** automatically retrieves the available savings of **$4,920** for November 2026. Complete the **Risk Questionnaire** by specifying your investment horizon, risk tolerance, and liquidity needs. In our demonstration, the resulting **Balanced Profile (Risk Score: 67)** generates the following model-adjusted portfolio allocation:
+The **Savings from Personal Finance** automatically retrieves the available savings of **$6,125** for December 2026. Complete the **Risk Questionnaire** by specifying your investment horizon, risk tolerance, and liquidity needs. In our demonstration, the resulting **Balanced Profile (Risk Score: 67)** generates the following model-adjusted portfolio allocation:
 
-- **BTC:** 27.18% - $1,337.40
-- **ETH:** 38.39% - $1,888.90
-- **SOL:** 14.42% - $709.70
-- **USD Cash Reserve:** 20.00% - $984.00
+- **BTC:** 27.08% - $1,658.67
+- **ETH:** 38.32% - $2,347.04
+- **SOL:** 14.60% - $894.29
+- **USD Cash Reserve:** 20.00% - $1,225.00
 
-The resulting scenario estimates a seven-day portfolio return of **+0.61%** and volatility of **5.95%**, while maintaining the fixed 20% cash reserve. Users can explore alternative investment amounts through **Analyze Scenario** without modifying their underlying financial records. Finally, **Historical Model Accuracy and Provenance** presents the held-out performance metrics of both Original MSPCIFormer and VASA-MSPCIFormer, alongside the forecast snapshot, inference run, model version, and market cutoff.
+The resulting scenario estimates a seven-day portfolio return of **+0.65%** and volatility of **6.03%**, while maintaining the fixed 20% cash reserve. Users can explore alternative investment amounts through **Analyze Scenario** without modifying their underlying financial records. Finally, **Historical Model Accuracy and Provenance** presents the held-out performance metrics of both Original MSPCIFormer and VASA-MSPCIFormer, alongside the forecast snapshot, inference run, model version, and December 8 market cutoff.
 
 > All portfolio scenarios are read-only and model-informed; they neither execute trades nor guarantee future returns.
 
